@@ -1,0 +1,1601 @@
+{
+    "openapi": "3.0.0",
+    "paths": {
+        "/users/login": {
+            "post": {
+                "operationId": "UsersController_login",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login successful."
+                    },
+                    "401": {
+                        "description": "Unauthorized."
+                    }
+                },
+                "summary": "Login user",
+                "tags": [
+                    "users"
+                ]
+            }
+        },
+        "/users": {
+            "post": {
+                "operationId": "UsersController_create",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateUserDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Member created."
+                    },
+                    "400": {
+                        "description": "Invalid input."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    }
+                },
+                "summary": "Create a new member (Admin only)",
+                "tags": [
+                    "users"
+                ]
+            },
+            "get": {
+                "operationId": "UsersController_findAll",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "x-role",
+                        "required": true,
+                        "in": "header",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "x-user-id",
+                        "required": true,
+                        "in": "header",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of members."
+                    }
+                },
+                "summary": "Get all members (scoped by role)",
+                "tags": [
+                    "users"
+                ]
+            }
+        },
+        "/users/register": {
+            "post": {
+                "operationId": "UsersController_register",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateUserDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registration successful."
+                    },
+                    "400": {
+                        "description": "Invalid input or duplicate."
+                    }
+                },
+                "summary": "Public registration for new users",
+                "tags": [
+                    "users"
+                ]
+            }
+        },
+        "/users/{id}": {
+            "get": {
+                "operationId": "UsersController_findOne",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Member found."
+                    },
+                    "404": {
+                        "description": "Member not found."
+                    }
+                },
+                "summary": "Get a single member by ID",
+                "tags": [
+                    "users"
+                ]
+            },
+            "patch": {
+                "operationId": "UsersController_update",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "x-role",
+                        "required": true,
+                        "in": "header",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "x-user-id",
+                        "required": true,
+                        "in": "header",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateUserDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Member updated."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    },
+                    "404": {
+                        "description": "Member not found."
+                    }
+                },
+                "summary": "Update a member (Admin or self)",
+                "tags": [
+                    "users"
+                ]
+            },
+            "delete": {
+                "operationId": "UsersController_remove",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Member deleted."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    },
+                    "404": {
+                        "description": "Member not found."
+                    }
+                },
+                "summary": "Delete a member (Admin only)",
+                "tags": [
+                    "users"
+                ]
+            }
+        },
+        "/users/{id}/assign-role": {
+            "patch": {
+                "operationId": "UsersController_assignRole",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AssignRoleDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Role assigned."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    },
+                    "404": {
+                        "description": "Member not found."
+                    }
+                },
+                "summary": "A2:Action – Assign a role to a member (Admin only)",
+                "tags": [
+                    "users"
+                ]
+            }
+        },
+        "/users/{id}/membership-status": {
+            "patch": {
+                "operationId": "UsersController_updateMembershipStatus",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateMembershipDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Membership status updated."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    },
+                    "404": {
+                        "description": "Member not found."
+                    }
+                },
+                "summary": "A2:Action – Update membership status (Admin only)",
+                "tags": [
+                    "users"
+                ]
+            }
+        },
+        "/training-sessions": {
+            "post": {
+                "operationId": "TrainingSessionsController_create",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "x-role",
+                        "required": true,
+                        "in": "header",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "x-user-id",
+                        "required": true,
+                        "in": "header",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateTrainingSessionDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Session created."
+                    },
+                    "400": {
+                        "description": "Invalid input."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    }
+                },
+                "summary": "Create session (Admin: Approved, Trainer: Pending)",
+                "tags": [
+                    "training-sessions"
+                ]
+            },
+            "get": {
+                "operationId": "TrainingSessionsController_findAll",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "x-user-id",
+                        "required": true,
+                        "in": "header",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of sessions."
+                    }
+                },
+                "summary": "Get all sessions (Scoped by Role)",
+                "tags": [
+                    "training-sessions"
+                ]
+            }
+        },
+        "/training-sessions/{id}/approve": {
+            "patch": {
+                "operationId": "TrainingSessionsController_approve",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Session approved."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    },
+                    "404": {
+                        "description": "Session not found."
+                    }
+                },
+                "summary": "A2:Action – Approve a pending session (Admin only)",
+                "tags": [
+                    "training-sessions"
+                ]
+            }
+        },
+        "/training-sessions/{id}/reject": {
+            "patch": {
+                "operationId": "TrainingSessionsController_reject",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Session rejected."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    },
+                    "404": {
+                        "description": "Session not found."
+                    }
+                },
+                "summary": "A2:Action – Reject a pending session (Admin only)",
+                "tags": [
+                    "training-sessions"
+                ]
+            }
+        },
+        "/training-sessions/next-event": {
+            "get": {
+                "operationId": "TrainingSessionsController_findNextEvent",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "x-user-id",
+                        "required": true,
+                        "in": "header",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Next event returned."
+                    }
+                },
+                "summary": "Get next session for the logged-in user",
+                "tags": [
+                    "training-sessions"
+                ]
+            }
+        },
+        "/training-sessions/{id}": {
+            "get": {
+                "operationId": "TrainingSessionsController_findOne",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Session found."
+                    },
+                    "404": {
+                        "description": "Session not found."
+                    }
+                },
+                "summary": "Get a single session by ID",
+                "tags": [
+                    "training-sessions"
+                ]
+            },
+            "patch": {
+                "operationId": "TrainingSessionsController_update",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateTrainingSessionDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Session updated."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    },
+                    "404": {
+                        "description": "Session not found."
+                    }
+                },
+                "summary": "Update a session (Admin, Trainer only)",
+                "tags": [
+                    "training-sessions"
+                ]
+            },
+            "delete": {
+                "operationId": "TrainingSessionsController_remove",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Session deleted."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    },
+                    "404": {
+                        "description": "Session not found."
+                    }
+                },
+                "summary": "Delete a session (Admin only)",
+                "tags": [
+                    "training-sessions"
+                ]
+            }
+        },
+        "/training-sessions/{id}/register": {
+            "post": {
+                "operationId": "TrainingSessionsController_register",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successfully registered."
+                    },
+                    "400": {
+                        "description": "Invalid user id."
+                    },
+                    "404": {
+                        "description": "Session or user not found."
+                    }
+                },
+                "summary": "A2:Action – Register a user for a session",
+                "tags": [
+                    "training-sessions"
+                ]
+            }
+        },
+        "/training-sessions/{id}/unregister": {
+            "post": {
+                "operationId": "TrainingSessionsController_unregister",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successfully unregistered."
+                    },
+                    "400": {
+                        "description": "Invalid user id."
+                    },
+                    "404": {
+                        "description": "Session or user not found."
+                    }
+                },
+                "summary": "A2:Action – Unregister a user from a session",
+                "tags": [
+                    "training-sessions"
+                ]
+            }
+        },
+        "/events": {
+            "post": {
+                "operationId": "TournamentResultsController_create",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateTournamentResultDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Result recorded."
+                    },
+                    "400": {
+                        "description": "Invalid input."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    }
+                },
+                "summary": "A2:Action – Record an event result (Admin, Trainer only)",
+                "tags": [
+                    "events"
+                ]
+            },
+            "get": {
+                "operationId": "TournamentResultsController_findAll",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "x-user-id",
+                        "required": true,
+                        "in": "header",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of event results."
+                    }
+                },
+                "summary": "Get all event results (scoped by role)",
+                "tags": [
+                    "events"
+                ]
+            }
+        },
+        "/events/{id}": {
+            "get": {
+                "operationId": "TournamentResultsController_findOne",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Result found."
+                    },
+                    "404": {
+                        "description": "Result not found."
+                    }
+                },
+                "summary": "Get a single event result by ID",
+                "tags": [
+                    "events"
+                ]
+            },
+            "patch": {
+                "operationId": "TournamentResultsController_update",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateTournamentResultDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Result updated."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    },
+                    "404": {
+                        "description": "Result not found."
+                    }
+                },
+                "summary": "Update an event result (Admin, Trainer only)",
+                "tags": [
+                    "events"
+                ]
+            },
+            "delete": {
+                "operationId": "TournamentResultsController_remove",
+                "parameters": [
+                    {
+                        "name": "x-role",
+                        "in": "header",
+                        "description": "Role of the requesting user",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "admin",
+                                "trainer",
+                                "mitglied"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Result deleted."
+                    },
+                    "403": {
+                        "description": "Forbidden."
+                    },
+                    "404": {
+                        "description": "Result not found."
+                    }
+                },
+                "summary": "Delete an event result (Admin only)",
+                "tags": [
+                    "events"
+                ]
+            }
+        },
+        "/jobs": {
+            "post": {
+                "operationId": "JobsController_create",
+                "parameters": [],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateJobDto"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "Job accepted and processing started."
+                    },
+                    "400": {
+                        "description": "Invalid input."
+                    }
+                },
+                "summary": "A4: Start a background job (Returns 202 Accepted)",
+                "tags": [
+                    "jobs"
+                ]
+            },
+            "get": {
+                "operationId": "JobsController_findAll",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "description": "List of all jobs.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/JobStatusDto"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "summary": "Get all jobs",
+                "tags": [
+                    "jobs"
+                ]
+            }
+        },
+        "/jobs/{id}": {
+            "get": {
+                "operationId": "JobsController_findOne",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "required": true,
+                        "in": "path",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Job status retrieved.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/JobStatusDto"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Job not found."
+                    }
+                },
+                "summary": "A4: Check job status",
+                "tags": [
+                    "jobs"
+                ]
+            }
+        }
+    },
+    "info": {
+        "title": "VereinsHub API",
+        "description": "API for Sports Club Management",
+        "version": "1.0",
+        "contact": {}
+    },
+    "tags": [
+        {
+            "name": "users",
+            "description": ""
+        },
+        {
+            "name": "training-sessions",
+            "description": ""
+        },
+        {
+            "name": "events",
+            "description": ""
+        },
+        {
+            "name": "jobs",
+            "description": ""
+        }
+    ],
+    "servers": [],
+    "components": {
+        "schemas": {
+            "LoginDto": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string"
+                    },
+                    "password": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "email",
+                    "password"
+                ]
+            },
+            "CreateUserDto": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Max Mustermann"
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "max@vereinshub.de"
+                    },
+                    "password": {
+                        "type": "string",
+                        "example": "password123",
+                        "minLength": 6
+                    },
+                    "age": {
+                        "type": "number",
+                        "example": 25
+                    },
+                    "contactInfo": {
+                        "type": "string",
+                        "example": "+49 731 123456"
+                    },
+                    "sport": {
+                        "type": "string",
+                        "example": "Fußball"
+                    },
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "admin",
+                            "trainer",
+                            "mitglied"
+                        ],
+                        "default": "mitglied"
+                    },
+                    "membershipStatus": {
+                        "type": "string",
+                        "enum": [
+                            "active",
+                            "inactive",
+                            "suspended"
+                        ],
+                        "default": "active"
+                    }
+                },
+                "required": [
+                    "name",
+                    "email",
+                    "password",
+                    "role"
+                ]
+            },
+            "UpdateUserDto": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Max Mustermann"
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "max@vereinshub.de"
+                    },
+                    "password": {
+                        "type": "string",
+                        "example": "password123",
+                        "minLength": 6
+                    },
+                    "age": {
+                        "type": "number",
+                        "example": 25
+                    },
+                    "contactInfo": {
+                        "type": "string",
+                        "example": "+49 731 123456"
+                    },
+                    "sport": {
+                        "type": "string",
+                        "example": "Fußball"
+                    },
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "admin",
+                            "trainer",
+                            "mitglied"
+                        ],
+                        "default": "mitglied"
+                    },
+                    "membershipStatus": {
+                        "type": "string",
+                        "enum": [
+                            "active",
+                            "inactive",
+                            "suspended"
+                        ],
+                        "default": "active"
+                    }
+                }
+            },
+            "AssignRoleDto": {
+                "type": "object",
+                "properties": {
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "admin",
+                            "trainer",
+                            "mitglied"
+                        ]
+                    }
+                },
+                "required": [
+                    "role"
+                ]
+            },
+            "UpdateMembershipDto": {
+                "type": "object",
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "active",
+                            "inactive",
+                            "suspended"
+                        ]
+                    }
+                },
+                "required": [
+                    "status"
+                ]
+            },
+            "CreateTrainingSessionDto": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "example": "wöchentliches Fussballtraining"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "Training",
+                            "Turnier",
+                            "Ausflug",
+                            "Versammlung"
+                        ],
+                        "default": "Training"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "Vorbereitung auf das nächste Spiel"
+                    },
+                    "date": {
+                        "format": "date-time",
+                        "type": "string",
+                        "example": "2026-06-15T10:00:00Z"
+                    },
+                    "durationMinutes": {
+                        "type": "number",
+                        "example": 90
+                    },
+                    "maxParticipants": {
+                        "type": "number",
+                        "example": 20
+                    },
+                    "coachId": {
+                        "type": "number",
+                        "example": 1
+                    }
+                },
+                "required": [
+                    "title",
+                    "type",
+                    "date",
+                    "durationMinutes",
+                    "maxParticipants"
+                ]
+            },
+            "UpdateTrainingSessionDto": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "example": "wöchentliches Fussballtraining"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "Training",
+                            "Turnier",
+                            "Ausflug",
+                            "Versammlung"
+                        ],
+                        "default": "Training"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "Vorbereitung auf das nächste Spiel"
+                    },
+                    "date": {
+                        "format": "date-time",
+                        "type": "string",
+                        "example": "2026-06-15T10:00:00Z"
+                    },
+                    "durationMinutes": {
+                        "type": "number",
+                        "example": 90
+                    },
+                    "maxParticipants": {
+                        "type": "number",
+                        "example": 20
+                    },
+                    "coachId": {
+                        "type": "number",
+                        "example": 1
+                    }
+                }
+            },
+            "CreateTournamentResultDto": {
+                "type": "object",
+                "properties": {
+                    "eventName": {
+                        "type": "string",
+                        "example": "Stadtmeisterschaft 2026"
+                    },
+                    "date": {
+                        "type": "string",
+                        "example": "2026-06-15T09:00:00Z"
+                    },
+                    "result": {
+                        "type": "string",
+                        "enum": [
+                            "First",
+                            "Second",
+                            "Third",
+                            "Participation",
+                            "None"
+                        ],
+                        "default": "None"
+                    },
+                    "notes": {
+                        "type": "string",
+                        "example": "Spannender Finalkampf"
+                    },
+                    "memberId": {
+                        "type": "number",
+                        "example": 1,
+                        "description": "ID des Mitglieds"
+                    }
+                },
+                "required": [
+                    "eventName",
+                    "date",
+                    "result",
+                    "memberId"
+                ]
+            },
+            "UpdateTournamentResultDto": {
+                "type": "object",
+                "properties": {
+                    "eventName": {
+                        "type": "string",
+                        "example": "Stadtmeisterschaft 2026"
+                    },
+                    "date": {
+                        "type": "string",
+                        "example": "2026-06-15T09:00:00Z"
+                    },
+                    "result": {
+                        "type": "string",
+                        "enum": [
+                            "First",
+                            "Second",
+                            "Third",
+                            "Participation",
+                            "None"
+                        ],
+                        "default": "None"
+                    },
+                    "notes": {
+                        "type": "string",
+                        "example": "Spannender Finalkampf"
+                    },
+                    "memberId": {
+                        "type": "number",
+                        "example": 1,
+                        "description": "ID des Mitglieds"
+                    }
+                }
+            },
+            "CreateJobDto": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "MEMBER_STATS_REPORT",
+                            "BULK_IMPORT_MEMBERS"
+                        ],
+                        "example": "MEMBER_STATS_REPORT"
+                    },
+                    "members": {
+                        "description": "Required for BULK_IMPORT_MEMBERS",
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CreateUserDto"
+                        }
+                    }
+                },
+                "required": [
+                    "type"
+                ]
+            },
+            "JobStatusDto": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "MEMBER_STATS_REPORT",
+                            "BULK_IMPORT_MEMBERS"
+                        ]
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "pending",
+                            "running",
+                            "completed",
+                            "failed"
+                        ]
+                    },
+                    "progress": {
+                        "type": "number",
+                        "description": "Progress from 0 to 100"
+                    },
+                    "result": {
+                        "type": "object"
+                    },
+                    "errors": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "createdAt": {
+                        "format": "date-time",
+                        "type": "string"
+                    },
+                    "completedAt": {
+                        "format": "date-time",
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "type",
+                    "status",
+                    "progress",
+                    "createdAt"
+                ]
+            }
+        }
+    }
+}
