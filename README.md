@@ -3,7 +3,6 @@
 ## Projektinfos
 - Vorlesung: Web-Programmierung
 - Studiengang: Wirtschaftsinformatik, DHBW Heidenheim
-- Matrikelnummern: [Bitte hier eure Matrikelnummern eintragen]
 
 ## Was ist das?
 Eine Verwaltungsplattform für Sportvereine. Frontend in React, Backend in NestJS mit SQLite.
