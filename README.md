@@ -1,64 +1,52 @@
-# VereinsHub – Mitgliederverwaltung
+# VereinsHub
 
-## Projektinformationen
-- Event: Web-Programmierung (Vorlesung)
-- Gruppe / Matrikelnummern: [Bitte hier eure Matrikelnummern eintragen]
-- Thema: VereinsHub (Sportverein-Verwaltung)
+## Projektinfos
+- Vorlesung: Web-Programmierung
+- Studiengang: Wirtschaftsinformatik, DHBW Heidenheim
+- Matrikelnummern: [Bitte hier eure Matrikelnummern eintragen]
 
-## Architektur-Übersicht
-Das Projekt besteht aus zwei Hauptteilen, die miteinander interagieren:
-1. **Frontend (React)**: Ein React-Projekt (Vite, TypeScript, TailwindCSS). Es implementiert ein simples Rollensystem (`admin`, `trainer`, `mitglied`), welches zur Demonstrationszwecken im LocalStorage gespeichert und über einen Rollen-Header an das API übertragen wird.
-2. **Backend (NestJS)**: Ein REST-API mit TypeORM für SQLite.
+## Was ist das?
+Eine Verwaltungsplattform für Sportvereine. Frontend in React, Backend in NestJS mit SQLite.
+Es gibt drei Rollen: `admin`, `trainer`, `mitglied`.
 
-## Technische Voraussetzungen
-Um das Projekt auszuführen, benötigen Sie:
-- Node.js (Version >= 18)
-- NPM (Version >= 9)
+## Voraussetzungen
+- Node.js >= 18
+- npm >= 9
 
-## Setup & Start (Lokale Umgebung)
+## Installation & Start
 
-Befolgen Sie diese Schritte genau, um die gesamten Anwendungen inklusive Demo-Daten zum Laufen zu bringen:
+**1. Dependencies installieren:**
+```bash
+cd Frontend
+npm install
+cd ../backend
+npm install
+```
 
-1. **Abhängigkeiten installieren:**
-   Führen Sie sowohl im `Frontend` als auch im `backend` Verzeichnis aus:
+**2. Datenbank mit Testdaten befüllen:**
+```bash
+cd backend
+npm run build
+npm run seed
+```
+Danach liegt eine `db.sqlite` mit Demo-Usern und Trainings bereit.
 
-   cd Frontend
-   npm install
-   cd ../backend
-   npm install
+**3. Backend starten (neues Terminal):**
+```bash
+cd backend
+npm run start:dev
+```
+Läuft dann auf http://localhost:3000. Swagger-Doku: http://localhost:3000/api
 
+**4. Frontend starten (neues Terminal):**
+```bash
+cd Frontend
+npm run dev
+```
+Läuft dann auf http://localhost:5173.
 
-2. **Datenbank mit Beispiel-Daten befüllen:**
-   Wechseln Sie in den `backend` Ordner und erstellen Sie die initialen Daten:
+## Test-Login
+Nach dem Seeden kann man sich z.B. einloggen mit:
+- **Admin:** `test@vereinshub.com` / `Passwort123`
 
-   cd backend
-   npm run seed
-
-   *(Daraufhin wird die `db.sqlite` automatisch inklusive Admin, Trainer und Mitgliedern sowie Trainings angelegt.)*
-
-3. **Backend-Server starten:**
-   Im Ordner `backend`:
-
-   npm run dev
- 
-   Das Backend ist nun unter `http://localhost:3000` sowie die Swagger-API-Doku unter `http://localhost:3000/api` erreichbar.
-
-4. **Frontend starten:**
-   Öffnen Sie ein neues Terminal im Ordner `Frontend`:
-
-   npm run dev
-
-# VereinsHub – Taekwondo Mitgliederverwaltung
-
-## Projektinformationen
-- Event: Web-Programmierung (Vorlesung)
-- Gruppe / Matrikelnummern: [Bitte hier eure Matrikelnummern eintragen]
-- Thema: VereinsHub für Taekwondo
-
-## Architektur-Übersicht
-Das Projekt besteht aus zwei Hauptteilen, die miteinander interagieren:
-1. **Frontend (React)**: Ein React-Projekt (Vite, TypeScript, TailwindCSS). Es implementiert ein simples Rollensystem (`admin`, `trainer`, `mitglied`), welches zur Demonstrationszwecken im LocalStorage gespeichert und über einen Rollen-Header an das API übertragen wird.
-2. **Backend (NestJS)**: Ein REST-API mit TypeORM für SQLite
-   Die App ist nun z.B. unter `http://localhost:5173` erreichbar.
-
-Sie können sich im Frontend nun über die Anmeldeseite z.B. mit `test@vereinshub.com` und dem Passwort `Passwort123` einloggen, um das System als Admin zu betrachten.
+Die Rolle wird nach dem Login automatisch aus der Datenbank geladen.

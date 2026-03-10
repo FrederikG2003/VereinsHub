@@ -39,8 +39,8 @@ export function TrainingSessionCard({ session, onJoin, onCancel }: TrainingSessi
 
   const typeColor: Record<string, string> = {
     "Technik": "border-blue-600",
-    "Sparring": "border-red-600",
-    "Poomsae": "border-purple-600",
+    "Ausdauer": "border-red-600",
+    "Kraft": "border-purple-600",
     "Kondition": "border-orange-600",
     "Turnier": "border-yellow-500",
     "training": "border-blue-600",

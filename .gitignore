@@ -1,11 +1,6 @@
-# AI_TOOLS.md
-# ADR-001-react-vs-angular.md
-# ADR-002-sqlite-vs-postgresql.md
 node_modules/
 dist/
 .env
 .DS_Store
 *.sqlite
 *.sqlite-journal
-backend/db.sqlite
-backend/db.sqlite-journal

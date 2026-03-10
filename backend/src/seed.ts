@@ -32,7 +32,7 @@ async function bootstrap() {
         password: 'Passwort123',
         role: UserRole.TRAINER,
         age: 30,
-        sport: 'Kyorugi',
+        sport: 'Leichtathletik',
         contactInfo: '0151 1234567',
     } as any);
 
@@ -42,7 +42,7 @@ async function bootstrap() {
         password: 'Passwort123',
         role: UserRole.TRAINER,
         age: 32,
-        sport: 'Poomsae',
+        sport: 'Turnen',
     } as any);
 
     const members: any[] = [];
@@ -53,7 +53,7 @@ async function bootstrap() {
         password: 'Passwort123',
         role: UserRole.MITGLIED,
         age: 26,
-        sport: 'Kyorugi',
+        sport: 'Leichtathletik',
         membershipStatus: MembershipStatus.ACTIVE,
     } as any));
 
@@ -63,7 +63,7 @@ async function bootstrap() {
         password: 'Passwort123',
         role: UserRole.MITGLIED,
         age: 25,
-        sport: 'Poomsae',
+        sport: 'Turnen',
         membershipStatus: MembershipStatus.ACTIVE,
     } as any));
 
@@ -76,7 +76,7 @@ async function bootstrap() {
             password: 'Passwort123',
             role: UserRole.MITGLIED,
             age: 20 + i,
-            sport: i % 2 === 0 ? 'Kyorugi' : 'Poomsae',
+            sport: i % 2 === 0 ? 'Leichtathletik' : 'Turnen',
             membershipStatus: MembershipStatus.ACTIVE,
         } as any));
     }
@@ -113,8 +113,8 @@ async function bootstrap() {
     }
 
     const eventNames = [
-        'BaWü Meisterschaft Kyorugi', 'Park Pokal Sindelfingen', 'Gürtelprüfung zum 1. Dan',
-        'Deutsche Meisterschaft Poomsae', 'Tübingen Cup'
+        'BaWü Meisterschaft', 'Park Pokal Sindelfingen', 'Vereinsmeisterschaft',
+        'Deutsche Meisterschaft', 'Tübingen Cup'
     ];
 
     for (let i = 0; i < 5; i++) {

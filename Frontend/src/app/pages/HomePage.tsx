@@ -146,8 +146,8 @@ export function HomePage() {
                                     <span className="text-xs font-medium bg-secondary px-2 py-1 rounded text-muted-foreground">15.04.2026</span>
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-lg mb-1">Gürtelprüfung (Kup)</h3>
-                                    <p className="text-sm text-muted-foreground">Bereite dich auf deinen nächsten Grad vor.</p>
+                                    <h3 className="font-bold text-lg mb-1">Vereinsmeisterschaft</h3>
+                                    <p className="text-sm text-muted-foreground">Melde dich rechtzeitig an und bereite dich vor.</p>
                                 </div>
                             </div>
 

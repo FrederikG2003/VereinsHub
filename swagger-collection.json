@@ -1254,7 +1254,7 @@
                     },
                     "sport": {
                         "type": "string",
-                        "example": "Fußball"
+                        "example": "Leichtathletik"
                     },
                     "role": {
                         "type": "string",
@@ -1308,7 +1308,7 @@
                     },
                     "sport": {
                         "type": "string",
-                        "example": "Fußball"
+                        "example": "Leichtathletik"
                     },
                     "role": {
                         "type": "string",

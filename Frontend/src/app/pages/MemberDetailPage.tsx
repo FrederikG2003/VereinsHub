@@ -153,7 +153,7 @@ export function MemberDetailPage() {
                                 <input
                                     className="w-full flex h-10 rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background"
                                     value={adminSport}
-                                    placeholder="z.B. Kyorugi, Poomsae"
+                                    placeholder="z.B. Fußball, Leichtathletik"
                                     onChange={e => setAdminSport(e.target.value)}
                                 />
                             </div>

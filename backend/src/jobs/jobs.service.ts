@@ -55,7 +55,7 @@ export class JobsService {
         job.result = {
           totalMembers: 120,
           activeMembers: 105,
-          topSports: ['Kyorugi', 'Poomsae', 'Hosinsul'],
+          topSports: ['Leichtathletik', 'Turnen', 'Schwimmen'],
           averageAge: 28
         };
       } else if (job.type === JobType.BULK_IMPORT_MEMBERS) {

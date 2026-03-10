@@ -93,7 +93,7 @@ export function RegisterPage({ onRegister, onSwitchToLogin }: RegisterPageProps)
                             <input
                                 id="sport"
                                 type="text"
-                                placeholder="z.B. Kyorugi, Poomsae"
+                                placeholder="z.B. Fußball, Leichtathletik"
                                 className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                                 value={sport}
                                 onChange={(e) => setSport(e.target.value)}
